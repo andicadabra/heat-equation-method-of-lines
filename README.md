@@ -35,4 +35,4 @@ python waermestab.py
 
 ## Author
 
-Andreas Rössler – MSc Physics, University of Vienna
+Andreas Rössler – MSc Physics student, University of Vienna

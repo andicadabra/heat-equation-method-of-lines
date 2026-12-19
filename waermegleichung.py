@@ -5,6 +5,20 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+# Temperaturleitfähigkeit k (thermal diffusivity) bei Raumtemperatur in mm²/s
+MATERIALIEN = {
+    "Aluminium": 98,
+    "Kupfer": 111,
+    "Silber": 166,
+    "Messing": 34,
+    "Eisen": 23,
+    "Stahl": 12,
+    "Edelstahl": 4,
+}
+
+# Hier das Material auswählen (muss ein Name aus MATERIALIEN sein)
+MATERIAL = "Aluminium"
+
 def anfangsbedingungen( x , L):
 
     u = np.zeros(len(x))
@@ -59,10 +73,13 @@ def solve_heat(u0, k, dx, dt, t_max):
     return saved_t, saved_u
 
 
-def main():
+def main(material=MATERIAL):
+
+    if material not in MATERIALIEN:
+        raise ValueError(f"Unbekanntes Material '{material}'. Verfügbar: {', '.join(MATERIALIEN)}")
 
     L = 100.0 #in mm
-    k = 98 #Alluminium
+    k = MATERIALIEN[material] # in mm²/s
     Nx = 101
     t_max = 102 # in Sekunden
     T_inf = 20
@@ -82,8 +99,9 @@ def main():
         plt.plot(x, saved_u[m], label=f"t≈{saved_t[m]:.3f}")
     plt.xlabel("x [mm]")
     plt.ylabel("u(x, t)")
+    plt.title(f"Wärmeleitung in {material} (k = {k} mm²/s)")
     plt.legend()
-    plt.savefig("media/waermegleichung.png", dpi=150)
+    plt.savefig(f"media/waermegleichung_{material}.png", dpi=150)
     plt.show()
 if __name__ == "__main__":
     main()
